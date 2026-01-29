@@ -26,19 +26,47 @@ class ComTappSo {
     debugPrint('[ComTappSo] instance created');
   }
 
+  // Subscription placeholders to keep references if needed (optional)
+  StreamSubscription<DeferredDeepLinkData>? _deferredSub;
+  StreamSubscription<FailResolveData>? _failSub;
+  StreamSubscription<String?>? _testSub;
+
   // ——— Core SDK ———
 
   /// Initialize the native SDK.
+  /// 
+  /// Optionally provide listeners here to avoid manual stream management.
   Future<void> start({
     required String authToken,
     required EnvironmentType env,
     required String tappToken,
+    Function(DeferredDeepLinkData)? onDeferredDeepLink,
+    Function(FailResolveData)? onFailResolvingUrl,
+    Function(String?)? onTestListener,
   }) async {
     debugPrint(
         '[ComTappSo.start] authToken=$authToken, env=${env.name}, tappToken=$tappToken');
+    
+    // 1. Setup listeners if provided
+    if (onDeferredDeepLink != null) {
+      _deferredSub?.cancel();
+      _deferredSub = this.onDeferredDeepLink.listen(onDeferredDeepLink);
+    }
+    if (onFailResolvingUrl != null) {
+      _failSub?.cancel();
+      _failSub = this.onFailResolvingUrl.listen(onFailResolvingUrl);
+    }
+    if (onTestListener != null) {
+      _testSub?.cancel();
+      _testSub = this.onTestListener.listen(onTestListener);
+    }
+
     if (!Platform.isAndroid && !Platform.isIOS) {
+      // If not supported, we still honor the callbacks if we were to simulate something,
+      // but here we just return early.
       return _unsupported('initialize');
     }
+
     await _method.invokeMethod('initialize', {
       'authToken': authToken,
       'environment': env.name,
@@ -182,4 +210,11 @@ class ComTappSo {
   Stream<String?> get onTestListener => _rawEvents
       .where((m) => m['type'] == 'onTestListener')
       .map((m) => m['test'] as String?);
+
+  /// Cancel valid subscriptions if you need to dispose this instance.
+  void dispose() {
+    _deferredSub?.cancel();
+    _failSub?.cancel();
+    _testSub?.cancel();
+  }
 }
