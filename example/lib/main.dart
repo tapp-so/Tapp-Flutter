@@ -14,9 +14,7 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final _sdk = ComTappSo();
 
-  StreamSubscription<DeferredDeepLinkData>? _deferredSub;
-  StreamSubscription<FailResolveData>? _failSub;
-  StreamSubscription<String?>? _testListener;
+
 
   // Input Controllers
   final _shouldProcessController = TextEditingController(text: 'https://example.com');
@@ -39,41 +37,12 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    
-
-
-    _deferredSub = _sdk.onDeferredDeepLink.listen((data) {
-      if (!mounted) return;
-      setState(() {
-        _deferred = 'Tapp URL: ${data.tappUrl}\n'
-            'Influencer: ${data.influencer}\n'
-            'First Session: ${data.isFirstSession}\n'
-            'Data: ${data.data}';
-      });
-    });
-    
-    _failSub = _sdk.onFailResolvingUrl.listen((err) {
-      if (!mounted) return;
-      setState(() {
-        _fail = 'URL: ${err.url}\nError: ${err.error}';
-      });
-    });
-    
-    // Test listener
-    _testListener = _sdk.onTestListener.listen((msg) {
-      if (!mounted) return;
-      setState(() => _testMsg = msg ?? 'null');
-    });
-
-    // Initialize SDK after listeners are set up to avoid race conditions
     _initializeSdk();
   }
 
   @override
   void dispose() {
-    _deferredSub?.cancel();
-    _failSub?.cancel();
-    _testListener?.cancel();
+    // Controller disposal
     _shouldProcessController.dispose();
     _influencerController.dispose();
     _fetchLinkController.dispose();
@@ -87,6 +56,25 @@ class _MyAppState extends State<MyApp> {
         authToken: '16|UH7onZ80DAC6AuIHLNGGYy80kFAViP5TELjVbWJT11134e3c',
         env: EnvironmentType.SANDBOX,
         tappToken: 'A6zwAAy6EW',
+        onDeferredDeepLink: (data) {
+          if (!mounted) return;
+          setState(() {
+            _deferred = 'Tapp URL: ${data.tappUrl}\n'
+                'Influencer: ${data.influencer}\n'
+                'First Session: ${data.isFirstSession}\n'
+                'Data: ${data.data}';
+          });
+        },
+        onFailResolvingUrl: (err) {
+          if (!mounted) return;
+          setState(() {
+            _fail = 'URL: ${err.url}\nError: ${err.error}';
+          });
+        },
+        onTestListener: (msg) {
+          if (!mounted) return;
+          setState(() => _testMsg = msg ?? 'null');
+        },
       );
     } on PlatformException {
       // ignore
