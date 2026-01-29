@@ -49,13 +49,16 @@ class _MyAppState extends State<MyApp> {
     super.dispose();
   }
 
-  //TODO: remove authToken and tappToken before release
+  // Replace with your actual tokens from tapp.so dashboard
+  static const _authToken = String.fromEnvironment('TAPP_AUTH_TOKEN', defaultValue: 'YOUR_AUTH_TOKEN');
+  static const _tappToken = String.fromEnvironment('TAPP_TOKEN', defaultValue: 'YOUR_TAPP_TOKEN');
+
   Future<void> _initializeSdk() async {
     try {
       await _sdk.start(
-        authToken: '16|UH7onZ80DAC6AuIHLNGGYy80kFAViP5TELjVbWJT11134e3c',
+        authToken: _authToken,
         env: EnvironmentType.SANDBOX,
-        tappToken: 'A6zwAAy6EW',
+        tappToken: _tappToken,
         onDeferredDeepLink: (data) {
           if (!mounted) return;
           setState(() {
