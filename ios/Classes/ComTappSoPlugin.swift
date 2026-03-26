@@ -36,6 +36,9 @@ public class ComTappSoPlugin: NSObject, FlutterPlugin {
     switch call.method {
         
     // ---- Core SDK ----
+    case "getPlatformVersion":
+      result("iOS \(UIDevice.current.systemVersion)")
+
     case "initialize":
       guard
         let auth      = args?["authToken"]   as? String,

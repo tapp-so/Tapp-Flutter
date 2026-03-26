@@ -14,12 +14,13 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final _sdk = ComTappSo();
 
-
-
   // Input Controllers
-  final _shouldProcessController = TextEditingController(text: 'https://example.com');
-  final _influencerController = TextEditingController(text: 'influencer_flutter');
-  final _fetchLinkController = TextEditingController(text: 'https://example.com');
+  final _shouldProcessController =
+      TextEditingController(text: 'https://example.com');
+  final _influencerController =
+      TextEditingController(text: 'influencer_flutter');
+  final _fetchLinkController =
+      TextEditingController(text: 'https://example.com');
 
   // —— Core SDK state
   String _should = '—';
@@ -27,8 +28,6 @@ class _MyAppState extends State<MyApp> {
   String _tappEvt = '—';
   String _link = '—';
   String _orig = '—';
-  
-  String _testMsg = '—';
 
   // —— Deferred‐link events
   String _deferred = '—';
@@ -50,8 +49,10 @@ class _MyAppState extends State<MyApp> {
   }
 
   // Replace with your actual tokens from tapp.so dashboard
-  static const _authToken = String.fromEnvironment('TAPP_AUTH_TOKEN', defaultValue: 'YOUR_AUTH_TOKEN');
-  static const _tappToken = String.fromEnvironment('TAPP_TOKEN', defaultValue: 'YOUR_TAPP_TOKEN');
+  static const _authToken = String.fromEnvironment('TAPP_AUTH_TOKEN',
+      defaultValue: 'YOUR_AUTH_TOKEN');
+  static const _tappToken =
+      String.fromEnvironment('TAPP_TOKEN', defaultValue: 'YOUR_TAPP_TOKEN');
 
   Future<void> _initializeSdk() async {
     try {
@@ -73,10 +74,6 @@ class _MyAppState extends State<MyApp> {
           setState(() {
             _fail = 'URL: ${err.url}\nError: ${err.error}';
           });
-        },
-        onTestListener: (msg) {
-          if (!mounted) return;
-          setState(() => _testMsg = msg ?? 'null');
         },
       );
     } on PlatformException {
@@ -128,11 +125,10 @@ class _MyAppState extends State<MyApp> {
     setState(() => _orig = link != null ? link.toString() : 'No origin data');
   }
 
-  Future<void> _simulateTestEvent() async {
-    await _sdk.simulateTestEvent();
-  }
-
-  Widget _buildCard({required String title, required IconData icon, required List<Widget> children}) {
+  Widget _buildCard(
+      {required String title,
+      required IconData icon,
+      required List<Widget> children}) {
     return Card(
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 16),
@@ -162,12 +158,8 @@ class _MyAppState extends State<MyApp> {
     );
   }
 
-  Widget _buildActionItem(
-    String label, 
-    String value, 
-    VoidCallback onTap, 
-    {String? buttonLabel, TextEditingController? controller}
-  ) {
+  Widget _buildActionItem(String label, String value, VoidCallback onTap,
+      {String? buttonLabel, TextEditingController? controller}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -175,7 +167,8 @@ class _MyAppState extends State<MyApp> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
-              child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+              child: Text(label,
+                  style: const TextStyle(fontWeight: FontWeight.w600)),
             ),
             FilledButton.tonal(
               onPressed: onTap,
@@ -193,8 +186,10 @@ class _MyAppState extends State<MyApp> {
             decoration: InputDecoration(
               isDense: true,
               border: const OutlineInputBorder(),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              labelStyle: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.secondary),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              labelStyle: TextStyle(
+                  fontSize: 12, color: Theme.of(context).colorScheme.secondary),
             ),
             style: const TextStyle(fontSize: 13),
           ),
@@ -204,9 +199,13 @@ class _MyAppState extends State<MyApp> {
           width: double.infinity,
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest.withOpacity(0.5),
+            color: Theme.of(context)
+                .colorScheme
+                .surfaceContainerHighest
+                .withOpacity(0.5),
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+            border:
+                Border.all(color: Theme.of(context).colorScheme.outlineVariant),
           ),
           child: Text(
             value,
@@ -256,7 +255,7 @@ class _MyAppState extends State<MyApp> {
               icon: const Icon(Icons.refresh),
               onPressed: () {
                 setState(() {
-                   // Refresh UI state
+                  // Refresh UI state
                 });
               },
             ),
@@ -272,43 +271,31 @@ class _MyAppState extends State<MyApp> {
                 icon: Icons.api,
                 children: [
                   _buildActionItem(
-                    'Should Process URL', 
-                    _should, 
-                    _checkShouldProcess, 
-                    buttonLabel: 'Check',
-                    controller: _shouldProcessController
-                  ),
+                      'Should Process URL', _should, _checkShouldProcess,
+                      buttonLabel: 'Check',
+                      controller: _shouldProcessController),
+                  _buildActionItem('Generate URL', _url, _generateUrl,
+                      buttonLabel: 'Generate',
+                      controller:
+                          _influencerController // Using this input for the influencer arg
+                      ),
+                  _buildActionItem('Track Event', _tappEvt, _handleTappEvent,
+                      buttonLabel: 'Track'),
+                  _buildActionItem('Fetch Link Data', _link, _fetchLinkData,
+                      buttonLabel: 'Fetch', controller: _fetchLinkController),
                   _buildActionItem(
-                    'Generate URL', 
-                    _url, 
-                    _generateUrl, 
-                    buttonLabel: 'Generate',
-                    controller: _influencerController // Using this input for the influencer arg
-                  ),
-                  _buildActionItem('Track Event', _tappEvt, _handleTappEvent, buttonLabel: 'Track'),
-                  _buildActionItem(
-                    'Fetch Link Data', 
-                    _link, 
-                    _fetchLinkData, 
-                    buttonLabel: 'Fetch',
-                    controller: _fetchLinkController
-                  ),
-                  _buildActionItem('Fetch Origin Data', _orig, _fetchOriginLinkData, buttonLabel: 'Fetch'),
+                      'Fetch Origin Data', _orig, _fetchOriginLinkData,
+                      buttonLabel: 'Fetch'),
                 ],
               ),
               _buildCard(
                 title: 'Deferred Links',
                 icon: Icons.link,
                 children: [
-                  _buildActionItem('Deferred Link', _deferred, () {}, buttonLabel: 'Waiting...'),
-                  _buildActionItem('Resolution Error', _fail, () {}, buttonLabel: 'Waiting...'),
-                ],
-              ),
-              _buildCard(
-                title: 'Testing',
-                icon: Icons.bug_report,
-                children: [
-                  _buildActionItem('Simulate Event', _testMsg, _simulateTestEvent, buttonLabel: 'Simulate'),
+                  _buildActionItem('Deferred Link', _deferred, () {},
+                      buttonLabel: 'Waiting...'),
+                  _buildActionItem('Resolution Error', _fail, () {},
+                      buttonLabel: 'Waiting...'),
                 ],
               ),
             ],

@@ -77,7 +77,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
           }
 
           override fun testListener(test: String) {
-            sink.success(mapOf("type" to "onTestListener", "test" to test))
+            // Internal native test hook intentionally not exposed in the public Flutter API.
           }
         }
       }
@@ -245,10 +245,6 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
       "handleTappEvent"     -> handleTappEvent(call, result)
       "fetchLinkData"       -> fetchLinkData(call, result)
       "fetchOriginLinkData" -> fetchOriginLinkData(result)
-      "simulateTestEvent"   -> {
-        tapp.simulateTestEvent()
-        result.success(null)
-      }
       else -> result.notImplemented()
     }
   }
