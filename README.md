@@ -450,4 +450,4 @@ Use values like `String`, `num`, `bool`, `null`, `List`, and `Map<String, dynami
 
 ## License
 
-This SDK is proprietary software. You must have a Tapp.so account to use it. See [LICENSE](LICENSE) for details.
+This package is licensed under the MIT License. See [LICENSE](LICENSE) for details.
