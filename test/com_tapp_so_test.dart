@@ -7,9 +7,30 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 class MockComTappSoPlatform
     with MockPlatformInterfaceMixin
     implements ComTappSoPlatform {
-
   @override
   Future<String?> getPlatformVersion() => Future.value('42');
+
+  @override
+  Future<bool?> initialize(Map<String, dynamic> config) => Future.value(true);
+
+  @override
+  Future<bool?> shouldProcess(Map<String, dynamic> args) => Future.value(true);
+
+  @override
+  Future<String?> generateUrl(Map<String, dynamic> args) =>
+      Future.value('https://example.com');
+
+  @override
+  Future<bool?> handleTappEvent(Map<String, dynamic> args) =>
+      Future.value(true);
+
+  @override
+  Future<Map<String, dynamic>?> fetchLinkData() =>
+      Future.value(<String, dynamic>{'message': 'ok'});
+
+  @override
+  Future<Map<String, dynamic>?> fetchOriginLinkData() =>
+      Future.value(<String, dynamic>{'message': 'ok'});
 }
 
 void main() {

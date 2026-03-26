@@ -4,14 +4,14 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'com_tapp_so'
-  s.version          = '0.0.1'
-  s.summary          = 'A new Flutter plugin project.'
+  s.version          = '1.1.0'
+  s.summary          = 'Flutter plugin for the Tapp.so attribution SDK.'
   s.description      = <<-DESC
-A new Flutter plugin project.
+Track attributions, deferred deep links, and conversion events with Tapp.so on iOS.
                        DESC
-  s.homepage         = 'http://example.com'
+  s.homepage         = 'https://github.com/tapp-so/Tapp-Flutter'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = { 'Tapp.so' => 'support@tapp.so' }
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
@@ -21,11 +21,8 @@ A new Flutter plugin project.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
 
-  #TODO::Pin to latest version
-  s.dependency "Tapp"
-  # s.dependency "Tapp", "1.0.0" 
-  s.dependency "Tapp-Networking"
-  # s.dependency "Tapp-Networking", "1.0.0" 
+  s.dependency "Tapp", ">= 1.0", "< 2.0"
+  s.dependency "Tapp-Networking", ">= 1.0", "< 2.0"
 
   # If your plugin requires a privacy manifest, for example if it uses any
   # required reason APIs, update the PrivacyInfo.xcprivacy file to describe your
