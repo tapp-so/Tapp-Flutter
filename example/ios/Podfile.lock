@@ -1,14 +1,14 @@
 PODS:
-  - com_tapp_so (1.1.0):
+  - com_tapp_so (1.1.1):
     - Flutter
-    - Tapp (< 2.0, >= 1.0)
-    - Tapp-Networking (< 2.0, >= 1.0)
+    - Tapp (= 1.1.22)
+    - Tapp-Networking (= 1.1.6)
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
-  - Tapp (1.1.16):
+  - Tapp (1.1.22):
     - Tapp-Networking
-  - Tapp-Networking (1.0.97)
+  - Tapp-Networking (1.1.6)
 
 DEPENDENCIES:
   - com_tapp_so (from `.symlinks/plugins/com_tapp_so/ios`)
@@ -29,11 +29,11 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
 
 SPEC CHECKSUMS:
-  com_tapp_so: eece220ea2a56e134e0d413aad3f7bcaa37c3f21
+  com_tapp_so: 98fc2421a56c74e74fdc48f1dc7c058d54e8e23f
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  Tapp: 2c481a500fa4819623bc3b86e685942477de7db8
-  Tapp-Networking: 66f031d4db5e1b23ae88998fa566ce44063577f9
+  Tapp: 9d7581a0cd9f65f2a9f21133ff1de1d7a2fbeed4
+  Tapp-Networking: f8840f80a2bb04428fa86760e37a8333c28580f7
 
 PODFILE CHECKSUM: a57f30d18f102dd3ce366b1d62a55ecbef2158e5
 

@@ -1,3 +1,9 @@
+## 1.1.1
+
+* Bumped Android native dependency to `Tapp-Native:1.1.5`.
+* Pinned iOS native dependencies: `Tapp` `1.1.22` and `Tapp-Networking` `1.1.6`.
+* No public Dart API, model, or native bridge signature changes.
+
 ## 1.1.0
 
 * Removed test-only Flutter API surface:
