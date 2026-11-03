@@ -12,7 +12,7 @@ Use this package to decide whether incoming links should be processed by Tapp, r
   - `authToken`
   - `tappToken`
 - Android app with `minSdk 24` and `compileSdk 34+`
-- iOS app with deployment target `13.0+`
+- iOS app with deployment target `15.0+`
 
 ## Installation
 
@@ -20,7 +20,7 @@ Use this package to decide whether incoming links should be processed by Tapp, r
 
 ```yaml
 dependencies:
-  com_tapp_so: ^1.1.0
+  com_tapp_so: ^2.0.0
 ```
 
 ```bash
@@ -69,11 +69,11 @@ android {
 
 ### 3) iOS setup
 
-Set iOS deployment target to `13.0+`:
+Set iOS deployment target to `15.0+`:
 
 ```ruby
 # ios/Podfile
-platform :ios, '13.0'
+platform :ios, '15.0'
 ```
 
 Install and refresh pods:
@@ -194,7 +194,7 @@ Future<void> handleIncomingLink(String incomingUrl) async {
 - [ ] Add package dependency and run `flutter pub get`
 - [ ] Add JitPack to Android repositories
 - [ ] Confirm Android `minSdk 24` and `compileSdk 34+`
-- [ ] Confirm iOS deployment target `13.0+`
+- [ ] Confirm iOS deployment target `15.0+`
 - [ ] Configure dashboard application identifiers and link fields
 - [ ] Enable iOS Associated Domains and Android App Links
 - [ ] Initialize SDK once during app startup
