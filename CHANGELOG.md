@@ -2,8 +2,8 @@
 
 * **Breaking:** minimum iOS is now 15.0. Apps targeting iOS 12, 13, or 14 must raise their deployment target before upgrading.
 * Pinned iOS native dependencies: `Tapp` `1.1.23` and `Tapp-Networking` `1.1.7`.
-* iOS device-match for the Tapp affiliate now posts `/v1/ref/touch` instead of `/v1/ref/fingerprint`. That behavior lives inside Tapp 1.1.23. Dart and method-channel signatures are unchanged.
-* Bumped Android native dependency to `Tapp-Native:1.1.6`. A repeat install whose impression was already counted (within about 90 days) receives the deferred link instead of a resolve failure. Native installs with no Play referrer `fpid` stop retrying fingerprint on every cold start.
+* iOS: the Tapp affiliate device-match request now uses the updated `/v1/ref/touch` endpoint. That behavior lives inside Tapp 1.1.23. Dart and method-channel signatures are unchanged.
+* Bumped Android native dependency to `Tapp-Native:1.1.6`. A repeat install whose impression was already counted (within about 90 days) receives the deferred link instead of a resolve failure. When the Play Install Referrer carries no Tapp match ID, the install is reported as not attributed instead of re-sending the device-match request on every cold start.
 * No Dart API, model, or method-channel signature changes.
 
 ## 1.1.1
