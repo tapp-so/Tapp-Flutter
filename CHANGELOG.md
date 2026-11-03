@@ -1,9 +1,13 @@
 ## 2.0.0
 
-* **Breaking:** minimum iOS is now 15.0. Apps targeting iOS 12, 13, or 14 must raise their deployment target before upgrading.
+* **Breaking:** minimum iOS is now 15.0, required by Tapp 1.1.23 / Tapp-Networking 1.1.7. Apps targeting iOS 13 or 14 must raise their deployment target.
 * Pinned iOS native dependencies: `Tapp` `1.1.23` and `Tapp-Networking` `1.1.7`.
-* iOS: the Tapp affiliate device-match request now uses the updated `/v1/ref/touch` endpoint. That behavior lives inside Tapp 1.1.23. Dart and method-channel signatures are unchanged.
-* Bumped Android native dependency to `Tapp-Native:1.1.6`. A repeat install whose impression was already counted (within about 90 days) receives the deferred link instead of a resolve failure. When the Play Install Referrer carries no Tapp match ID, the install is reported as not attributed instead of re-sending the device-match request on every cold start.
+* iOS: the Tapp affiliate device-match request now uses the updated `/v1/ref/touch` endpoint. That behavior lives inside Tapp 1.1.23. Dart and method-channel signatures are unchanged. The request contents are unchanged.
+* Bumped Android native dependency to `Tapp-Native:1.1.6`:
+  * A repeat install whose impression was already counted (within about 90 days) receives the deferred link instead of a resolve failure.
+  * Tapp-Core now declares `android.permission.INTERNET`, which is merged into consuming apps. This fixes SDK requests failing in release builds of apps that did not declare the permission themselves (Flutter's app template adds it only to the debug and profile manifests).
+  * The device-match request is retried at most once, and only after a network error, a timeout, HTTP 429, or HTTP 5xx. Other errors are not retried.
+  * The install is reported as not attributed (no Dart event is emitted) instead of re-sending the device-match request on every cold start when the Play Install Referrer carries no Tapp match ID, when the backend answers 404 "Data miss-match", or when it answers 422 for a missing match ID after the real referrer was sent.
 * No Dart API, model, or method-channel signature changes.
 
 ## 1.1.1
