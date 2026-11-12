@@ -1,6 +1,6 @@
 name: com_tapp_so
 description: "Flutter plugin for Tapp.so affiliate marketing SDK. Track attributions, handle deferred deep links, and fire conversion events on iOS and Android."
-version: 2.0.0
+version: 2.0.1
 repository: https://github.com/tapp-so/Tapp-Flutter
 issue_tracker: https://github.com/tapp-so/Tapp-Flutter/issues
 homepage: https://tapp.so
