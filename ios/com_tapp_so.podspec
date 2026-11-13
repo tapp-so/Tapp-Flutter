@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'com_tapp_so'
-  s.version          = '2.0.0'
+  s.version          = '2.0.1'
   s.summary          = 'Flutter plugin for the Tapp.so attribution SDK.'
   s.description      = <<-DESC
 Track attributions, deferred deep links, and conversion events with Tapp.so on iOS.
@@ -21,7 +21,7 @@ Track attributions, deferred deep links, and conversion events with Tapp.so on i
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
 
-  s.dependency "Tapp", "= 1.1.23"
+  s.dependency "Tapp", "= 1.1.24"
   s.dependency "Tapp-Networking", "= 1.1.7"
 
   # If your plugin requires a privacy manifest, for example if it uses any

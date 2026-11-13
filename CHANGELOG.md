@@ -1,3 +1,8 @@
+## 2.0.1
+
+* This patch pins iOS `Tapp` to `1.1.24` and keeps `Tapp-Networking` at `1.1.7`.
+* Tapp 1.1.24 includes the stale-keychain affiliate configuration fix from Tapp-iOS: the affiliate/environment configuration is re-saved correctly.
+
 ## 2.0.0
 
 * **Breaking:** minimum iOS is now 15.0, required by Tapp 1.1.23 / Tapp-Networking 1.1.7. Apps targeting iOS 13 or 14 must raise their deployment target.
