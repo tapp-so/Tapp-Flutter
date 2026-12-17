@@ -1,12 +1,12 @@
 PODS:
   - com_tapp_so (2.0.1):
     - Flutter
-    - Tapp (= 1.1.24)
+    - Tapp (= 1.1.25)
     - Tapp-Networking (= 1.1.7)
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
-  - Tapp (1.1.24):
+  - Tapp (1.1.25):
     - Tapp-Networking
   - Tapp-Networking (1.1.7)
 
@@ -16,8 +16,9 @@ DEPENDENCIES:
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/tapp-so/Specs.git:
     - Tapp
+  trunk:
     - Tapp-Networking
 
 EXTERNAL SOURCES:
@@ -32,9 +33,9 @@ SPEC CHECKSUMS:
   com_tapp_so: 739b36a02a4d4ebe25822ed592487ad170c6496c
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  Tapp: f81b6b6d4e2872231aa735ea46327064ac752089
+  Tapp: 74ef56614cf42ffdbfc33311cddc360ba323f50e
   Tapp-Networking: 9a90df85acf7d9ec4804649896a1b2815a05cd1b
 
-PODFILE CHECKSUM: a57f30d18f102dd3ce366b1d62a55ecbef2158e5
+PODFILE CHECKSUM: ccce11d694b7761a896371075a30cf130a660795
 
 COCOAPODS: 1.16.2

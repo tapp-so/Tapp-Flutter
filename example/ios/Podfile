@@ -1,3 +1,7 @@
+# Tapp 1.1.25 and later are published only to tapp-so/Specs.
+source 'https://github.com/tapp-so/Specs.git'   # must come first
+source 'https://cdn.cocoapods.org/'
+
 # Uncomment this line to define a global platform for your project
 platform :ios, '15.0'
 
