@@ -460,4 +460,4 @@ Use values like `String`, `num`, `bool`, `null`, `List`, and `Map<String, dynami
 
 ## License
 
-This SDK is proprietary software. You must have a Tapp.so account to use it. See [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE). Using the Tapp platform requires a Tapp account and credentials.
