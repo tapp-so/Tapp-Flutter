@@ -20,7 +20,7 @@ Use this package to decide whether incoming links should be processed by Tapp, r
 
 ```yaml
 dependencies:
-  com_tapp_so: ^2.0.1
+  com_tapp_so: ^2.0.2
 ```
 
 ```bash

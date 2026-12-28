@@ -1,7 +1,7 @@
-## Unreleased
+## 2.0.2
 
 * This change pins iOS `Tapp` to `1.1.26` and `Tapp-Networking` to `1.1.8`. These native versions give SDK errors readable descriptions, for example when Tapp rejects the credentials (HTTP 401).
-* `Tapp` `1.1.25` is published only to the `tapp-so/Specs` CocoaPods repo. Apps must add `source 'https://github.com/tapp-so/Specs.git'` followed by `source 'https://cdn.cocoapods.org/'` at the top of `ios/Podfile`.
+* `Tapp` `1.1.25` and later are published only to the `tapp-so/Specs` CocoaPods repo. Apps must add `source 'https://github.com/tapp-so/Specs.git'` followed by `source 'https://cdn.cocoapods.org/'` at the top of `ios/Podfile`.
 * iOS: `Tapp.shouldProcess` and `fetchLinkData` apply the same check under an MMP affiliate.
 * iOS: Deferred link data is stored even when no delegate is set, so `fetchOriginLinkData` can return it.
 * No Dart API, model, or method-channel signature changes.
