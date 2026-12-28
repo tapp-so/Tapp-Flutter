@@ -44,13 +44,13 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     eventChannel = EventChannel(binding.binaryMessenger, EVENT_CHANNEL)
     eventChannel.setStreamHandler(object : EventChannel.StreamHandler {
       override fun onListen(args: Any?, sink: EventChannel.EventSink) {
-        Log.d(TAG, "EventChannel.onListen args=$args")
+        Log.d(TAG, "EventChannel.onListen")
         eventSink = sink
 
         // Wire native deferred link callbacks to Flutter stream
         tapp.deferredLinkDelegate = object : DeferredLinkDelegate {
           override fun didReceiveDeferredLink(resp: RequestModels.TappLinkDataResponse) {
-            Log.d(TAG, "didReceiveDeferredLink → $resp")
+            Log.d(TAG, "didReceiveDeferredLink")
             sink.success(
               mapOf(
                 "type"           to "onDeferredLinkReceived",
@@ -66,7 +66,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
           }
 
           override fun didFailResolvingUrl(resp: RequestModels.FailResolvingUrlResponse) {
-            Log.d(TAG, "didFailResolvingUrl → $resp")
+            Log.d(TAG, "didFailResolvingUrl")
             sink.success(
               mapOf(
                 "type"  to "onDidFailResolvingURL",
@@ -83,7 +83,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
       }
 
       override fun onCancel(args: Any?) {
-        Log.d(TAG, "EventChannel.onCancel args=$args")
+        Log.d(TAG, "EventChannel.onCancel")
         eventSink = null
         tapp.deferredLinkDelegate = null
       }
@@ -93,7 +93,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   // — Helpers —
 
   private fun initialize(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "initialize() args=${call.arguments}")
+    Log.d(TAG, "initialize()")
     val args      = call.arguments as? Map<*, *> ?: emptyMap<Any, Any>()
     val auth      = args["authToken"]   as? String ?: ""
     val envStr    = args["environment"] as? String ?: "SANDBOX"
@@ -110,7 +110,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun generateUrl(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "generateUrl() args=${call.arguments}")
+    Log.d(TAG, "generateUrl()")
     val influencer = call.argument<String>("influencer")
       ?: return result.error("BAD_ARGS", "Missing influencer", null)
     val adGroup  = call.argument<String>("adGroup")
@@ -120,17 +120,17 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     scope.launch {
       try {
         val resp = tapp.url(influencer, adGroup, creative, data)
-        Log.d(TAG, "generateUrl() resp=$resp")
+        Log.d(TAG, "generateUrl() complete")
         withContext(Dispatchers.Main) { result.success(resp.influencer_url) }
       } catch (e: Exception) {
-        Log.e(TAG, "generateUrl() error", e)
+        Log.e(TAG, "generateUrl() error")
         withContext(Dispatchers.Main) { result.error("URL_ERROR", e.message, null) }
       }
     }
   }
 
   private fun handleTappEvent(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "handleTappEvent() args=${call.arguments}")
+    Log.d(TAG, "handleTappEvent()")
     val actionStr = call.argument<String>("eventAction")?.lowercase()
       ?: return result.error("BAD_ARGS", "Missing eventAction", null)
     
@@ -153,13 +153,13 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun fetchLinkData(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "fetchLinkData() args=${call.arguments}")
+    Log.d(TAG, "fetchLinkData()")
     val url = call.argument<String>("deepLink")
       ?: return result.error("BAD_ARGS", "Missing URL", null)
 
     scope.launch {
       val resp = tapp.fetchLinkData(url)
-      Log.d(TAG, "fetchLinkData() resp=$resp")
+      Log.d(TAG, "fetchLinkData() complete")
       val map = resp?.let {
         mapOf(
           "error"          to it.error,
@@ -179,7 +179,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     Log.d(TAG, "fetchOriginLinkData()")
     scope.launch {
       val resp = tapp.fetchOriginalLinkData()
-      Log.d(TAG, "fetchOriginLinkData() resp=$resp")
+      Log.d(TAG, "fetchOriginLinkData() complete")
       val map = resp?.let {
         mapOf(
           "error"          to it.error,
@@ -233,7 +233,7 @@ class ComTappSoPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     call: MethodCall,
     result: MethodChannel.Result
   ) {
-    Log.d(TAG, "onMethodCall: ${call.method} ← ${call.arguments}")
+    Log.d(TAG, "onMethodCall: ${call.method}")
     when (call.method) {
       "initialize"          -> initialize(call, result)
       "getPlatformVersion"  -> result.success("Android ${android.os.Build.VERSION.RELEASE}")

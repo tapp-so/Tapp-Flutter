@@ -1,3 +1,7 @@
+## Unreleased
+
+* Android: The plugin no longer logs `authToken`, `tappToken`, or raw method arguments.
+
 ## 2.0.2
 
 * This change pins iOS `Tapp` to `1.1.26` and `Tapp-Networking` to `1.1.8`. These native versions give SDK errors readable descriptions, for example when Tapp rejects the credentials (HTTP 401).
